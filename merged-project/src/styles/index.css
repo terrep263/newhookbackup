@@ -1,0 +1,1135 @@
+/* Dating DNA Assessment SDK - Complete Self-Contained Styles */
+/* All classes prefixed with 'mydna-' for isolation */
+
+/* ===== CSS RESET & BASE ===== */
+.mydna-dating-dna-widget *,
+.mydna-dating-dna-widget *::before,
+.mydna-dating-dna-widget *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.mydna-dating-dna-widget {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* ===== WIDGET STATES ===== */
+.mydna-dating-dna-widget.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.mydna-dating-dna-widget.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  background: #fef2f2;
+}
+
+.mydna-loading-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.mydna-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #8b5cf6;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+}
+
+.mydna-loading-text {
+  color: #6b7280;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mydna-error-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.mydna-error-title {
+  color: #dc2626;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.mydna-error-message {
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.mydna-error-button {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mydna-error-button:hover {
+  background: #7c3aed;
+  transform: translateY(-2px);
+}
+
+/* ===== PROGRESS BAR ===== */
+.mydna-progress-bar-container {
+  padding: 24px 32px 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.mydna-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.mydna-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6 0%, #a855f7 50%, #c084fc 100%);
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.mydna-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.mydna-progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.mydna-progress-percentage {
+  font-weight: 700;
+  color: #8b5cf6;
+  font-size: 16px;
+}
+
+.mydna-progress-label {
+  font-weight: 500;
+}
+
+/* ===== ASSESSMENT COMPONENT ===== */
+.dating-dna-assessment {
+  padding: 0;
+  min-height: 600px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+
+.dating-dna-assessment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b, #10b981);
+}
+
+.assessment-content {
+  padding: 48px 40px;
+}
+
+.question-container {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.question-header {
+  margin-bottom: 48px;
+}
+
+.question-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.question-counter {
+  color: #8b5cf6;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+  padding: 8px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  border: 2px solid #c4b5fd;
+}
+
+.question-options {
+  margin-bottom: 48px;
+}
+
+/* ===== FORCED CHOICE OPTIONS ===== */
+.forced-choice-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.option-button {
+  padding: 28px 32px;
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #374151;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.option-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.15), transparent);
+  transition: left 0.6s ease;
+}
+
+.option-button::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b);
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.option-button:hover::before {
+  left: 100%;
+}
+
+.option-button:hover::after {
+  opacity: 1;
+}
+
+.option-button:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+  color: #1e293b;
+}
+
+.option-button:active {
+  transform: translateY(-3px) scale(1.01);
+}
+
+.option-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.option-letter {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.option-text {
+  flex: 1;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* ===== SCALE OPTIONS ===== */
+.scale-question-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.scale-options {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.scale-option {
+  width: 72px;
+  height: 72px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #374151;
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.15);
+}
+
+.scale-option::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f59e0b, #10b981);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.scale-option::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.scale-option:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+  transform: scale(1.15) translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.3);
+  color: #1e293b;
+}
+
+.scale-option:hover::before {
+  opacity: 1;
+}
+
+.scale-option:hover::after {
+  width: 100px;
+  height: 100px;
+}
+
+.scale-option:active {
+  transform: scale(1.1) translateY(-2px);
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 600;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.scale-label-min,
+.scale-label-max {
+  text-align: center;
+  max-width: 140px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  font-weight: 600;
+}
+
+/* ===== NAVIGATION ===== */
+.navigation-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.nav-button {
+  padding: 16px 32px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #475569;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.nav-button::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.nav-button:hover::before {
+  left: 100%;
+}
+
+.nav-button:hover::after {
+  opacity: 1;
+}
+
+.nav-button:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+  color: #1e293b;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.25);
+}
+
+.nav-button.prev-button {
+  background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);
+  color: #0277bd;
+}
+
+.nav-button.prev-button:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  color: #01579b;
+}
+
+.nav-button.skip-button {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+}
+
+.nav-button.skip-button:hover {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  color: #78350f;
+}
+
+/* ===== QUESTION TYPE INDICATOR ===== */
+.question-type-indicator {
+  margin-bottom: 32px;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.15);
+}
+
+.type-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.type-badge:hover::before {
+  left: 100%;
+}
+
+.type-badge.forced_choice {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  border: 2px solid #93c5fd;
+}
+
+.type-badge.scale {
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+  color: #7c3aed;
+  border: 2px solid #c4b5fd;
+}
+
+/* ===== ASSESSMENT FOOTER ===== */
+.assessment-footer {
+  padding: 32px 40px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-top: 3px solid #e2e8f0;
+  text-align: center;
+  position: relative;
+}
+
+.assessment-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b, #10b981);
+}
+
+.assessment-tip {
+  color: #64748b;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== RESULTS COMPONENT ===== */
+.mydna-dating-dna-results {
+  padding: 32px;
+  min-height: 500px;
+}
+
+.mydna-results-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.mydna-results-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 12px;
+  letter-spacing: -0.025em;
+}
+
+.mydna-results-subtitle {
+  color: #64748b;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.mydna-results-content {
+  margin-bottom: 40px;
+}
+
+/* ===== DNA TYPE SECTION ===== */
+.mydna-dna-type-section {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 32px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.mydna-dna-type-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b5cf6, #a855f7, #c084fc);
+}
+
+.mydna-dna-type-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 24px;
+}
+
+.mydna-dna-type-display {
+  margin-bottom: 24px;
+}
+
+.mydna-dna-type-code {
+  display: inline-block;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+  color: white;
+  font-size: 32px;
+  font-weight: 800;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.mydna-dna-type-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+
+.mydna-dna-type-description {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ===== SCORES SECTION ===== */
+.mydna-scores-section {
+  margin-bottom: 40px;
+}
+
+.mydna-scores-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.mydna-score-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.mydna-score-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mydna-score-label {
+  min-width: 140px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  text-align: right;
+  text-transform: capitalize;
+}
+
+.mydna-score-bar {
+  flex: 1;
+  height: 16px;
+  background: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.mydna-score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #34d399 50%, #6ee7b7 100%);
+  border-radius: 8px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.mydna-score-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+.mydna-score-value {
+  min-width: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #059669;
+  text-align: left;
+}
+
+/* ===== INSIGHTS SECTION ===== */
+.mydna-insights-section {
+  margin-bottom: 40px;
+}
+
+.mydna-insights-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.mydna-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.mydna-insight-card {
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #8b5cf6;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mydna-insight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #8b5cf6 0%, #a855f7 100%);
+  transition: width 0.3s ease;
+}
+
+.mydna-insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.mydna-insight-card:hover::before {
+  width: 8px;
+}
+
+.mydna-insight-card h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.mydna-insight-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mydna-insight-card li {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.mydna-insight-card li::before {
+  content: "•";
+  color: #8b5cf6;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  font-size: 18px;
+}
+
+.mydna-insight-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ===== RESULTS ACTIONS ===== */
+.mydna-results-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.mydna-action-button {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.mydna-action-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.mydna-action-button:hover::before {
+  left: 100%;
+}
+
+.mydna-restart-button {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+  color: white;
+  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
+}
+
+.mydna-restart-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(139, 92, 246, 0.5);
+}
+
+.mydna-close-button {
+  background: #f1f5f9;
+  color: #374151;
+  border: 2px solid #e2e8f0;
+}
+
+.mydna-close-button:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== WIDGET FOOTER ===== */
+.mydna-widget-footer {
+  padding: 16px 32px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.mydna-widget-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.mydna-assessment-type {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.mydna-sync-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* ===== THEME VARIATIONS ===== */
+.mydna-dating-dna-widget[data-theme="dark"] {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-question-title,
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-dna-type-name,
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-scores-title,
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-insights-title {
+  color: #f1f5f9;
+}
+
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-option-button,
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-scale-option {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-option-button:hover,
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-scale-option:hover {
+  background: #475569;
+  border-color: #8b5cf6;
+}
+
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-insight-card {
+  background: #334155;
+  border-color: #475569;
+}
+
+.mydna-dating-dna-widget[data-theme="dark"] .mydna-dna-type-section {
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  border-color: #64748b;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .mydna-dating-dna-widget {
+    border-radius: 12px;
+    margin: 16px;
+  }
+  
+  .mydna-assessment-content,
+  .mydna-dating-dna-results {
+    padding: 24px 20px;
+  }
+  
+  .mydna-progress-bar-container {
+    padding: 20px 20px 12px;
+  }
+  
+  .mydna-question-title {
+    font-size: 20px;
+  }
+  
+  .mydna-results-title {
+    font-size: 28px;
+  }
+  
+  .mydna-dna-type-code {
+    font-size: 28px;
+    padding: 12px 20px;
+  }
+  
+  .mydna-insights-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .mydna-results-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .mydna-action-button {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .mydna-score-bar-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .mydna-score-label {
+    min-width: auto;
+    text-align: center;
+  }
+  
+  .mydna-scale-options {
+    gap: 4px;
+  }
+  
+  .mydna-scale-option {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+  
+  .mydna-widget-footer {
+    padding: 12px 20px;
+  }
+  
+  .mydna-widget-info {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .mydna-assessment-content,
+  .mydna-dating-dna-results {
+    padding: 20px 16px;
+  }
+  
+  .mydna-question-title {
+    font-size: 18px;
+  }
+  
+  .mydna-results-title {
+    font-size: 24px;
+  }
+  
+  .mydna-dna-type-code {
+    font-size: 24px;
+    padding: 10px 16px;
+  }
+  
+  .mydna-option-button {
+    padding: 16px 20px;
+  }
+  
+  .mydna-option-letter {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .mydna-scale-option {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mydna-question-container {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.mydna-option-button,
+.mydna-scale-option {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.mydna-option-button:nth-child(1) { animation-delay: 0.1s; }
+.mydna-option-button:nth-child(2) { animation-delay: 0.2s; }
+.mydna-scale-option:nth-child(1) { animation-delay: 0.1s; }
+.mydna-scale-option:nth-child(2) { animation-delay: 0.2s; }
+.mydna-scale-option:nth-child(3) { animation-delay: 0.3s; }
+.mydna-scale-option:nth-child(4) { animation-delay: 0.4s; }
+.mydna-scale-option:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== ACCESSIBILITY ===== */
+.mydna-option-button:focus,
+.mydna-scale-option:focus,
+.mydna-nav-button:focus,
+.mydna-action-button:focus {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+.mydna-option-button:focus-visible,
+.mydna-scale-option:focus-visible,
+.mydna-nav-button:focus-visible,
+.mydna-action-button:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .mydna-dating-dna-widget {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  
+  .mydna-navigation-buttons,
+  .mydna-widget-footer {
+    display: none;
+  }
+}

@@ -1,0 +1,474 @@
+/* Dating DNA Design System */
+/* Consistent design tokens and reusable styling patterns */
+
+/* ===== COLOR PALETTE ===== */
+:root {
+  /* Primary Colors - Sophisticated Jewel Tones */
+  --primary-emerald: #047857;
+  --primary-emerald-hover: #065f46;
+  --primary-emerald-light: #059669;
+  --primary-emerald-dark: #064e3b;
+  
+  --primary-sapphire: #1e40af;
+  --primary-sapphire-hover: #1d4ed8;
+  --primary-sapphire-light: #2563eb;
+  --primary-sapphire-dark: #1e3a8a;
+  
+  --primary-plum: #7c2d92;
+  --primary-plum-hover: #86198f;
+  --primary-plum-light: #a21caf;
+  --primary-plum-dark: #701a75;
+  
+  /* Accent Colors - Rose Gold & Warm Coral */
+  --accent-rose-gold: #e879a6;
+  --accent-rose-gold-hover: #ec4899;
+  --accent-rose-gold-light: #f3a8c7;
+  --accent-rose-gold-dark: #db2777;
+  
+  --accent-coral: #fb7185;
+  --accent-coral-hover: #f43f5e;
+  --accent-coral-light: #fda4af;
+  --accent-coral-dark: #e11d48;
+  
+  /* Neutral Colors */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  
+  /* Semantic Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+  
+  /* Background Colors - Clean with Subtle Warmth */
+  --bg-primary: #ffffff;
+  --bg-secondary: #fefcfb; /* Subtle blush undertone */
+  --bg-tertiary: #faf7f5; /* Warm cream undertone */
+  --bg-gradient-primary: linear-gradient(135deg, var(--primary-emerald) 0%, var(--primary-sapphire) 100%);
+  --bg-gradient-accent: linear-gradient(135deg, var(--accent-rose-gold) 0%, var(--accent-coral) 100%);
+  --bg-gradient-jewel: linear-gradient(135deg, var(--primary-plum) 0%, var(--primary-emerald) 100%);
+  
+  /* Text Colors */
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-500);
+  --text-inverse: #ffffff;
+}
+
+/* ===== TYPOGRAPHY SCALE - ELEGANT & MODERN ===== */
+/* Typography Variables */
+:root {
+  /* Font Family */
+  --font-primary: 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Font Sizes */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+  
+  /* Font Weights */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  
+  /* Line Heights for Readability */
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+}
+
+/* Base Typography Styles */
+body {
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+}
+
+h3 {
+  font-size: var(--text-2xl);
+}
+
+p {
+  line-height: var(--leading-relaxed);
+  margin-bottom: 1em;
+}
+
+/* Typography Utility Classes */
+.text-xs { font-size: var(--text-xs); line-height: 1rem; }
+.text-sm { font-size: var(--text-sm); line-height: 1.25rem; }
+.text-base { font-size: var(--text-base); line-height: 1.5rem; }
+.text-lg { font-size: var(--text-lg); line-height: 1.75rem; }
+.text-xl { font-size: var(--text-xl); line-height: 1.75rem; }
+.text-2xl { font-size: var(--text-2xl); line-height: 2rem; }
+.text-3xl { font-size: var(--text-3xl); line-height: 2.25rem; }
+.text-4xl { font-size: var(--text-4xl); line-height: 2.5rem; }
+.text-5xl { font-size: var(--text-5xl); line-height: 1; }
+.text-6xl { font-size: var(--text-6xl); line-height: 1; }
+
+/* Font Weight Classes */
+.font-light { font-weight: var(--font-light); }
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+.font-extrabold { font-weight: var(--font-extrabold); }
+
+/* ===== SPACING SCALE ===== */
+.space-xs { margin: 0.25rem; }
+.space-sm { margin: 0.5rem; }
+.space-md { margin: 1rem; }
+.space-lg { margin: 1.5rem; }
+.space-xl { margin: 2rem; }
+.space-2xl { margin: 3rem; }
+.space-3xl { margin: 4rem; }
+
+/* ===== COMPONENT PATTERNS ===== */
+
+/* Buttons */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-emerald), var(--primary-sapphire));
+  color: var(--text-inverse);
+  padding: 1rem 2.5rem;
+  border-radius: 0.75rem;
+  font-weight: var(--font-semibold);
+  font-size: var(--text-base);
+  font-family: var(--font-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.025em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(4, 120, 87, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--accent-rose-gold), var(--accent-coral));
+  color: var(--text-inverse);
+  padding: 1rem 2.5rem;
+  border-radius: 0.75rem;
+  font-weight: var(--font-semibold);
+  font-size: var(--text-base);
+  font-family: var(--font-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.025em;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(244, 143, 177, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary-emerald);
+  border: 2px solid var(--primary-emerald);
+  padding: 0.875rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: var(--font-semibold);
+  font-size: var(--text-base);
+  font-family: var(--font-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.025em;
+}
+
+.btn-outline:hover {
+  background: var(--primary-emerald);
+  color: var(--text-inverse);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(4, 120, 87, 0.3);
+}
+
+.btn-sm {
+  padding: 0.75rem 1.5rem;
+  font-size: var(--text-sm);
+  border-radius: 0.5rem;
+}
+
+.btn-lg {
+  padding: 1.25rem 3rem;
+  font-size: var(--text-lg);
+  border-radius: 1rem;
+  font-weight: var(--font-bold);
+}
+
+/* Cards */
+.card-base {
+  background: var(--bg-primary);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem;
+}
+
+.card-elevated {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card-interactive {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Form Elements */
+.input-base {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--gray-300);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.input-base:focus {
+  outline: none;
+  border-color: var(--primary-emerald);
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.1);
+}
+
+/* Progress Indicators */
+.progress-bar {
+  width: 100%;
+  height: 0.5rem;
+  background: var(--gray-200);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--bg-gradient-primary);
+  border-radius: 9999px;
+  transition: width 0.8s ease-out;
+}
+
+/* Gradients */
+.gradient-primary {
+  background: var(--bg-gradient-primary);
+}
+
+.gradient-accent {
+  background: var(--bg-gradient-accent);
+}
+
+.gradient-text {
+  background: var(--bg-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Layout Patterns */
+.container-base {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section-padding {
+  padding: 4rem 0;
+}
+
+.section-padding-sm {
+  padding: 2rem 0;
+}
+
+.section-padding-lg {
+  padding: 6rem 0;
+}
+
+/* ===== MOBILE-FIRST RESPONSIVE DESIGN ===== */
+/* Mobile optimizations for women 20-45 demographic */
+@media (max-width: 640px) {
+  .text-4xl { font-size: 2rem; line-height: 2.5rem; }
+  .text-3xl { font-size: 1.75rem; line-height: 2rem; }
+  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  
+  /* Thumb-friendly button sizing */
+  .btn-primary, .btn-secondary, .btn-outline {
+    padding: 1rem 1.5rem;
+    font-size: var(--text-base);
+    min-height: 48px; /* Minimum touch target */
+  }
+  
+  /* Improved spacing for mobile */
+  .space-y-8 > * + * { margin-top: 1.5rem; }
+  .space-y-6 > * + * { margin-top: 1rem; }
+  
+  /* Better mobile typography */
+  h1 { font-size: var(--text-3xl); line-height: var(--leading-tight); }
+  h2 { font-size: var(--text-2xl); line-height: var(--leading-tight); }
+  h3 { font-size: var(--text-xl); line-height: var(--leading-snug); }
+  
+  /* Mobile-optimized cards */
+  .card-base {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .btn-base {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+  }
+  
+  .card-base {
+    padding: 1rem;
+  }
+  
+  .section-padding {
+    padding: 2rem 0;
+  }
+  
+  .section-padding-lg {
+    padding: 3rem 0;
+  }
+  
+  /* Tablet optimizations */
+  .container-base {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Touch-friendly interactions */
+@media (hover: none) and (pointer: coarse) {
+  .btn-primary:hover, .btn-secondary:hover, .btn-outline:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Animation Utilities */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Focus and Accessibility */
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

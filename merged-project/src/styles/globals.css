@@ -1,0 +1,96 @@
+/* Design tokens */
+:root {
+  /* Light mode (default) */
+  --bg: #ffffff;
+  --panel: #f7f9fc;
+  --panel-2: #eef2f7;
+  --text: #111827;
+  --muted: #6b7280;
+  --brand: #7c5cff;
+  --brand-600: #6c4bff;
+  --brand-700: #5a3ae6;
+  --accent: #24d6b5;
+  --warn: #ffb020;
+  --danger: #ff5e5e;
+  --border: #e5e7eb;
+  --chip: #e9eef6;
+  --chip-text: #374151;
+
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-2xl: 32px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow: 0 4px 16px rgba(0,0,0,0.25);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.35);
+
+  --ease-standard: cubic-bezier(.2,.8,.2,1);
+  --dur-micro: 150ms;
+  --dur-std: 250ms;
+  --dur-enter: 400ms;
+}
+
+.dark {
+  /* Dark mode overrides */
+  --bg: #0B0F14;
+  --panel: #0E131A;
+  --panel-2: #121823;
+  --text: #E7ECF3;
+  --muted: #A7B0BF;
+  --brand: #7C5CFF;
+  --brand-600: #6C4BFF;
+  --brand-700: #5A3AE6;
+  --accent: #24D6B5;
+  --warn: #FFB020;
+  --danger: #FF5E5E;
+  --border: #223044;
+  --chip: #1A2230;
+  --chip-text: #C8D2E3;
+}
+
+/* Extended theme variables */
+:root {
+  /* Colors */
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+
+  /* Spacing scale (extends defaults) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-2xl: var(--radius-2xl);
+}
+
+/* Base styles */
+html, body {
+  height: 100%;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Typography utilities */
+.text-display { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.text-body { font-size: 16px; line-height: 26px; }
+.text-small { font-size: 14px; line-height: 22px; }
+.text-micro { font-size: 12px; line-height: 18px; }
+
+/* Motion: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,241 @@
+/* Paygate Component Styles */
+.paygate-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+}
+
+.paygate-content {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.paygate-header h2 {
+  color: #333;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.paygate-header p {
+  color: #666;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.paygate-features {
+  text-align: left;
+  margin: 2rem 0;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 15px;
+}
+
+.paygate-features h3 {
+  color: #333;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.paygate-features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.paygate-features li {
+  padding: 0.75rem 0;
+  font-size: 1.1rem;
+  color: #555;
+  border-bottom: 1px solid #eee;
+}
+
+.paygate-features li:last-child {
+  border-bottom: none;
+}
+
+.paygate-pricing {
+  margin: 2rem 0;
+}
+
+.pricing-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 15px;
+  margin: 1rem 0;
+}
+
+.pricing-card.featured {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+}
+
+.pricing-card h4 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.price .currency {
+  font-size: 1.5rem;
+  margin-right: 0.25rem;
+}
+
+.price .amount {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.price .period {
+  font-size: 1.2rem;
+  margin-left: 0.25rem;
+  opacity: 0.8;
+}
+
+.upgrade-btn {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.upgrade-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.paygate-trial {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #e8f5e8;
+  border-radius: 15px;
+  border: 2px solid #4caf50;
+}
+
+.paygate-trial p {
+  color: #2e7d32;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.trial-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0.5rem;
+}
+
+.trial-btn:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+.paygate-trial small {
+  display: block;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.paygate-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.paygate-footer p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.link-btn:hover {
+  color: #5a6fd8;
+}
+
+.paygate-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  color: #666;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.paygate-loading p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .paygate-container {
+    padding: 1rem;
+  }
+  
+  .paygate-content {
+    padding: 2rem;
+  }
+  
+  .paygate-header h2 {
+    font-size: 2rem;
+  }
+  
+  .paygate-features {
+    padding: 1.5rem;
+  }
+  
+  .pricing-card.featured {
+    transform: none;
+  }
+  
+  .price .amount {
+    font-size: 2.5rem;
+  }
+}

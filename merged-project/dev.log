@@ -1,0 +1,67 @@
+
+> mydatingdna-next@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.4.6
+   - Local:        http://localhost:3000
+   - Network:      http://10.0.0.32:3000
+
+ ✓ Starting...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- allowJs was set to true
+   	- incremental was set to true
+
+   The following mandatory changes were made to your tsconfig.json:
+
+   	- esModuleInterop was set to true (requirement for SWC / babel)
+
+ ✓ Ready in 1800ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.4s (321 modules)
+ GET / 200 in 2739ms
+ ✓ Compiled in 307ms (287 modules)
+ ✓ Compiled in 226ms (287 modules)
+ ✓ Compiled in 182ms (178 modules)
+ ✓ Compiled in 117ms (178 modules)
+ ✓ Compiled in 112ms (178 modules)
+ ✓ Compiled in 51ms (178 modules)
+ ✓ Compiled in 135ms (178 modules)
+ ✓ Compiled in 86ms (178 modules)
+ ✓ Compiled in 113ms (178 modules)
+ ✓ Compiled in 91ms (178 modules)
+ ✓ Compiled in 113ms (178 modules)
+ ✓ Compiled in 125ms (178 modules)
+ ✓ Compiled in 139ms (178 modules)
+ ✓ Compiled in 100ms (178 modules)
+ ✓ Compiled in 114ms (178 modules)
+ ✓ Compiled in 104ms (178 modules)
+ ✓ Compiled in 151ms (178 modules)
+ ✓ Compiled in 76ms (287 modules)
+ ✓ Compiled /_error in 344ms (377 modules)
+ GET /preview 500 in 1469ms
+ ✓ Compiled in 130ms (179 modules)
+ ✓ Compiled in 187ms (178 modules)
+ ✓ Compiled in 210ms (178 modules)
+ ✓ Compiled in 304ms (287 modules)
+ ✓ Compiled in 244ms (287 modules)
+ ✓ Compiled in 212ms (287 modules)
+ ✓ Compiled in 128ms (178 modules)
+ ✓ Compiled in 127ms (178 modules)
+ ✓ Compiled in 176ms (178 modules)
+ ✓ Compiled in 123ms (178 modules)
+ ✓ Compiled in 378ms (287 modules)
+   ▲ Next.js 15.4.6
+   - Local:        http://localhost:3000
+   - Network:      http://10.0.0.32:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.2s
+   ▲ Next.js 15.4.6
+   - Local:        http://localhost:3000
+   - Network:      http://10.0.0.32:3000
+
+ ✓ Starting...
+ ✓ Ready in 1952ms

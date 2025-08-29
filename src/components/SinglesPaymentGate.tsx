@@ -17,7 +17,7 @@ const SinglesPaymentGate: React.FC<SinglesPaymentGateProps> = ({
     storefront: 'your-store.onfastspring.com/popup-checkout', // Replace with your actual storefront URL
     productPath: 'singles-assessment', // Replace with your actual product path
     productName: 'Full Singles Assessment',
-    price: '$97'
+    price: '$49'
   };
 
   const handlePaymentSuccess = (orderReference: string) => {
@@ -67,7 +67,7 @@ const SinglesPaymentGate: React.FC<SinglesPaymentGateProps> = ({
             Full Singles Assessment
           </h1>
           <div className="text-4xl font-bold text-blue-600 mb-6">
-            $97
+            $49
           </div>
         </div>
 

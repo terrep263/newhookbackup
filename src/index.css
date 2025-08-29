@@ -63,3 +63,114 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   cursor: pointer;
 }
+
+/* DNA Strand Animations */
+.strand {
+  position: absolute;
+  width: 4px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+  border-radius: 2px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.strand-1 {
+  left: 10%;
+  height: 200px;
+  animation-delay: 0s;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+}
+
+.strand-2 {
+  left: 30%;
+  height: 150px;
+  animation-delay: 2s;
+  background: linear-gradient(45deg, #45b7d1, #96ceb4);
+}
+
+.strand-3 {
+  right: 20%;
+  height: 180px;
+  animation-delay: 4s;
+  background: linear-gradient(45deg, #feca57, #ff9ff3);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+/* Hero Section Enhancements */
+.hero-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+  opacity: 0.3;
+}
+
+/* Problem Cards Hover Effects */
+.problem-card {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.problem-card:hover {
+  transform: translateY(-5px);
+  border-color: #e5e7eb;
+}
+
+/* Responsive Design Improvements */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  
+  .hero-section p {
+    font-size: 1.1rem;
+  }
+  
+  .strand {
+    display: none;
+  }
+}
+
+/* Custom Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button Animations */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* Navigation Enhancements */
+.nav-blur {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}

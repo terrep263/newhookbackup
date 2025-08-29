@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import './styles/dating-dna-global.css';
+@import './styles/globals.css';
+@import './styles/modern-components.css';
+
+/* Utility shortcuts with @apply */
+.panel {
+  @apply rounded-2xl border shadow-[var(--shadow)];
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+.btn-base {
+  @apply inline-flex items-center justify-center font-medium px-4 py-2 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--dur-std);
+}
+
+.chip {
+  @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm;
+  background: var(--chip);
+  color: var(--chip-text);
+}
+
+/* Dating DNA Assessment SDK - Complete Self-Contained Styles */
+/* All classes prefixed with 'mydna-' for isolation */
+
+/* ===== CSS RESET & BASE ===== */
+.mydna-dating-dna-widget *,
+.mydna-dating-dna-widget *::before,
+.mydna-dating-dna-widget *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Global CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  line-height: 1.7;
+  color: #0f172a;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  min-height: 100vh;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+/* Global image safeguard */
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8b5cf6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+/* Smooth transitions */
+button, a, input, textarea {
+  transition: all 0.3s ease;
+}
+
+/* Focus styles */
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* ===== MYDATINGDNA WIDGET STYLES ===== */
+.mydna-dating-dna-widget {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  line-height: 1.7;
+  color: #0f172a;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.12), 0 16px 32px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.mydna-dating-dna-widget.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.mydna-dating-dna-widget.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  background: #fef2f2;
+}
+
+/* ===== PROGRESS BAR ===== */
+.mydna-progress-bar-container {
+  padding: 32px 40px 20px;
+  background: linear-gradient(135deg, #fefefe 0%, #f8fafc 50%, #f1f5f9 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.mydna-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.mydna-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 25%, #a855f7 50%, #c084fc 75%, #d8b4fe 100%);
+  border-radius: 6px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+}
+
+.mydna-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ===== ASSESSMENT COMPONENT ===== */
+.dating-dna-assessment {
+  padding: 0;
+  min-height: 600px;
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 25%, #f8fafc 75%, #f1f5f9 100%);
+  border-radius: 32px;
+  box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.18), 0 16px 32px -8px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.dating-dna-assessment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 25%, #ec4899 50%, #f59e0b 75%, #10b981 100%);
+  border-radius: 32px 32px 0 0;
+}
+
+.assessment-content {
+  padding: 48px 40px;
+}
+
+.question-container {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.question-header {
+  margin-bottom: 48px;
+}
+
+.question-title {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.032em;
+  background: linear-gradient(135deg, #0f172a 0%, #334155 50%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-feature-settings: 'ss01', 'ss02';
+}
+
+.question-counter {
+  color: #7c3aed;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+  padding: 10px 24px;
+  border-radius: 24px;
+  display: inline-block;
+  margin-bottom: 20px;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  backdrop-filter: blur(8px);
+  font-feature-settings: 'tnum';
+}
+
+/* ===== BUTTON OPTIONS ===== */
+.option-button {
+  padding: 32px 36px;
+  border: 2px solid rgba(148, 163, 184, 0.1);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 50%, #f8fafc 100%);
+  color: #1e293b;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(8px);
+  letter-spacing: -0.011em;
+  line-height: 1.6;
+}
+
+.option-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.option-button:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #fefefe 25%, #f8fafc 75%, #f1f5f9 100%);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 32px 64px rgba(124, 58, 237, 0.15), 0 16px 32px rgba(0, 0, 0, 0.08);
+  color: #0f172a;
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+.option-button:hover::before {
+  left: 100%;
+}
+
+.option-button:active {
+  transform: translateY(-4px) scale(1.01);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .mydna-dating-dna-widget {
+    border-radius: 12px;
+    margin: 16px;
+  }
+  
+  .assessment-content {
+    padding: 24px 20px;
+  }
+  
+  .question-title {
+    font-size: 20px;
+  }
+}

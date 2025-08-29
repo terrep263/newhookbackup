@@ -1,0 +1,162 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  safelist: [
+    'bg-blue-500',
+    'bg-purple-500',
+    'bg-pink-500',
+    'bg-green-500',
+    'bg-yellow-500',
+    'bg-red-500',
+    'bg-indigo-500',
+    'bg-gray-500',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Dating DNA Brand Colors
+        'dna-blue': {
+          DEFAULT: '#667eea',
+          50: '#f0f4ff',
+          100: '#e0e7ff',
+          200: '#c7d2fe',
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#667eea',
+          600: '#5b21b6',
+          700: '#4c1d95',
+          800: '#3730a3',
+          900: '#312e81',
+        },
+        'dna-purple': {
+          DEFAULT: '#764ba2',
+          50: '#faf5ff',
+          100: '#f3e8ff',
+          200: '#e9d5ff',
+          300: '#d8b4fe',
+          400: '#c084fc',
+          500: '#764ba2',
+          600: '#9333ea',
+          700: '#7c3aed',
+          800: '#6b21b6',
+          900: '#581c87',
+        },
+        // Text Colors
+        'dna-dark': '#1a1a1a',
+        'dna-gray': '#6b7280',
+        'dna-light-gray': '#f8fafc',
+        // Legacy colors for backward compatibility
+        primary: {
+          DEFAULT: '#667eea',
+          50: '#f0f4ff',
+          100: '#e0e7ff',
+          200: '#c7d2fe',
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#667eea',
+          600: '#5b21b6',
+          700: '#4c1d95',
+          800: '#3730a3',
+          900: '#312e81',
+        },
+        secondary: {
+          DEFAULT: '#764ba2',
+          50: '#faf5ff',
+          100: '#f3e8ff',
+          200: '#e9d5ff',
+          300: '#d8b4fe',
+          400: '#c084fc',
+          500: '#764ba2',
+          600: '#9333ea',
+          700: '#7c3aed',
+          800: '#6b21b6',
+          900: '#581c87',
+        },
+        accent: {
+          DEFAULT: '#f59e0b',
+          50: '#fffbeb',
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fcd34d',
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#d97706',
+          700: '#b45309',
+          800: '#92400e',
+          900: '#78350f',
+        },
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        'dna-gradient': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        'primary-gradient': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        'dna': ['Inter', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'dna-hero': ['3.5rem', { lineHeight: '1.1', fontWeight: '700' }],
+        'dna-title': ['2.5rem', { lineHeight: '1.2', fontWeight: '700' }],
+        'dna-subtitle': ['1.25rem', { lineHeight: '1.6', fontWeight: '400' }],
+        'dna-body': ['1.1rem', { lineHeight: '1.7', fontWeight: '400' }],
+      },
+      spacing: {
+        '18': '4.5rem',
+        '88': '22rem',
+        'dna-section': '6rem',
+      },
+      borderRadius: {
+        'dna-card': '20px',
+        'dna-button': '50px',
+        'dna-small': '15px',
+      },
+      boxShadow: {
+        'dna-card': '0 5px 20px rgba(0, 0, 0, 0.08)',
+        'dna-card-hover': '0 10px 30px rgba(0, 0, 0, 0.12)',
+        'dna-button': '0 10px 30px rgba(0, 0, 0, 0.1)',
+        'dna-button-hover': '0 15px 40px rgba(0, 0, 0, 0.15)',
+      },
+      backdropBlur: {
+        'dna': '10px',
+      },
+      keyframes: {
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'slide-up': {
+          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        'scale-in': {
+          '0%': { transform: 'scale(0.95)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+        'dna-rotate': {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
+        'dna-float': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
+      animation: {
+        'fade-in': 'fade-in 0.5s ease-out',
+        'slide-up': 'slide-up 0.5s ease-out',
+        'scale-in': 'scale-in 0.3s ease-out',
+        'dna-rotate': 'dna-rotate 10s linear infinite',
+        'dna-rotate-reverse': 'dna-rotate 10s linear infinite reverse',
+        'dna-float': 'dna-float 3s ease-in-out infinite',
+      },
+    },
+  },
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
+}
